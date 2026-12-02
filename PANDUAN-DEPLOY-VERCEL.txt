@@ -1,0 +1,29 @@
+KANTIN SERU / KANTIN HARMONI — PAKET DEPLOY VERCEL
+
+Isi penting:
+- api/[...path].js: adapter agar seluruh endpoint /api/* berjalan di Vercel.
+- server.js: mengekspor Express app, memakai folder /tmp untuk database/session/upload runtime saat berjalan di Vercel.
+- vercel.json: konfigurasi fungsi API.
+- public/: frontend, gambar menu/tenant/profil, serta file sound.
+- kantin.db: database awal berisi tenant ID 1–8.
+
+PENTING:
+1. Upload SELURUH ISI ZIP ini ke ROOT repository GitHub yang terhubung ke project Vercel. Jangan masukkan ke subfolder.
+2. Pastikan Root Directory Vercel = ./ (kosong/root).
+3. Build & Output Settings: Framework Preset Other; Output Directory public.
+4. Environment Variables:
+   - SESSION_SECRET = string acak rahasia minimal 32 karakter (buat nilai baru; jangan gunakan contoh dari chat).
+   - NODE_ENV = production.
+   - ADMIN_KEY = string acak rahasia (dibutuhkan untuk endpoint admin).
+   Set pada Production dan Preview jika keduanya digunakan.
+5. Deploy ulang, lalu tes https://DOMAIN-ANDA/api/health. Harus mengembalikan JSON status sehat.
+6. Lalu tes login mahasiswa dan tenant.
+
+Isi database:
+- Database dalam ZIP memuat 8 tenant aktif (ID 1 sampai 8), bukan tenant contoh duplikat.
+- API tenant dibatasi ID 1–8 dan mengirim logo_url.
+- Menu yang belum punya foto diberi foto bawaan sesuai nama menu.
+- Foto menu dan tenant, file sound, serta foto bawaan disertakan.
+
+BATASAN TEKNIS PENTING:
+Vercel Functions bersifat serverless. Database SQLite, sesi login, dan foto yang diunggah saat aplikasi sedang berjalan disimpan di /tmp yang bersifat sementara dan dapat hilang/berbeda antar-instance. Ini hanya cukup untuk demo/uji coba, bukan penyimpanan permanen atau pemakaian kampus sesungguhnya. Untuk penggunaan permanen, database dan penyimpanan foto perlu dipindahkan ke layanan persisten (misalnya PostgreSQL dan object storage). Environment Variables yang sama tidak membuat data SQLite menjadi persisten.
